@@ -2,7 +2,7 @@ create database project01;
 use project01;
 
 create table Reader(
-	reader_id int primary key,
+	reader_id int primary key ,
 	reader_name varchar(100) not null ,
     phone varchar(15) unique,
     register_date date default(current_date())
@@ -26,7 +26,7 @@ create table Borrow (
 alter table Reader add email varchar(100) unique;
 alter table Book modify author varchar(150);
 
-insert into Reader(reader_id, reader_name, phone, eamil, register_date) values
+insert into Reader(reader_id, reader_name, phone, email, register_date) values
 (1, 'Nguyễn Văn An', '0901234567','an.nguyen@gmail.com', '2024-09-01'),
 (2,'Trần Thị Bình','0912345678','binh.tran@gmail.com','2024-09-05'),
 (3,'Lê Minh Châu','0923456789','chau.le@gmail.com','2024-09-10');
@@ -38,11 +38,9 @@ insert into Book(book_id, book_title, author, publish_year) values
 (104,'Hệ quản trị MySQL','Phạm Văn D',2021);
 
 insert into Borrow (reader_id, book_id, borrow_date, return_date) values
-(1,101, '2024-09-15'),
+(1,101, '2024-09-15', NULL),
 (1,102, '2024-09-15', '2024-09-25'),
-(2, 103, '2024-09-18');
-
-delete from Borrow where return_date < '2024-09-18';
+(2, 103, '2024-09-18',NULL);
 
 select * from Reader;
 select * from Book;
